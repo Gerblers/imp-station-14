@@ -1,0 +1,100 @@
+- type: entity
+  name: Konpeitoid
+  parent: [ BaseMob, MobAtmosExposed ]
+  id: MobKonpeitoid
+  description: sugar baby
+  components:
+  - type: Sprite
+    sprite: _Impstation/Mobs/Aliens/konpeitoid.rsi
+    layers:
+    - state: konpeitoid-base
+    - state: konpeitoid-asleep-overlay
+  - type: Item
+    size: Small
+  - type: MobState
+    allowedStates:
+      - Alive
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals: 
+      enum.ToggleableGhostRoleVisuals.Status:
+        eyes:
+          Off: { state: konpeitoid-asleep-overlay }
+          Searching: { state: konpeitoid-asleep-overlay }
+          On: { state: konpeitoid-awake-overlay}
+  - type: BlockMovement
+  - type: Examiner
+  - type: Input
+  - type: Speech
+    speechVerb: Anomalite
+    speechSounds: Anomalite
+    allowedEmotes: [ 'Scream' ]
+  - type: Vocal
+    sounds:
+      Male: Anomalite
+      Female: Anomalite
+      Unsexed: Anomalite
+  - type: GastropoidAccent
+  - type: ToggleableGhostRole
+    examineTextMindPresent: konpeitoid-role-filled
+    examineTextMindSearching: konpeitoid-role-available
+    examineTextNoMind: konpeitoid-nomind
+    beginSearchingText: konpeitoid-ghost-search
+    roleName: ghost-role-information-konpeitoid-name
+    roleDescription: ghost-role-information-konpeitoid-description
+    roleRules: ghost-role-information-familiar-rules
+    mindRoles:
+    - MindRoleGhostRoleFamiliar
+    wipeVerbText: konpeitoid-wipe-role-verb
+    wipeVerbPopup: konpeitoid-wipe-role-popup
+    stopSearchVerbText: konpeitoid-wipe-role-verb
+    stopSearchVerbPopup: konpeitoid-wipe-role-popup
+  - type: SolutionContainerManager
+    solutions:
+      insides:
+        reagents:
+        - ReagentId: Sugar
+          Quantity: 50
+  - type: Damageable
+    damagecontainer: Inorganic
+  - type: Destructible
+    thresholds:
+      - trigger:
+          !type:DamageTypeTrigger
+          damageType: Blunt
+          damage: 5
+        behaviors:
+        - !type:DoActsBehavior
+          acts: [ "Destruction"]
+        - !type:PlaySoundBehavior
+          sound:
+            collection: GlassBreak
+        - !type:SpawnEntitiesBehavior
+          spawn:
+            ShardCrystalRandom:
+              min: 2
+              max: 5
+      - trigger:
+          !type:DamageTypeTrigger
+          damageType: Heat
+          damage: 30
+        behaviors:
+        - !type:DoActsBehavior
+          acts: [ "Destruction" ]
+        - !type:SpillBehavior
+          solution: insides
+  - type: DamageOnLand
+    damage:
+      types:
+        Blunt: 5
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Blunt: 5
+  - type: DamageOnHighSpeedImpact
+    minimumSpeed: 2
+    damage:
+      types:
+        Blunt: 5
+    soundHit: 
+      collection: GlassBreak

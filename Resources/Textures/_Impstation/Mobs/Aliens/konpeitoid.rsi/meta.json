@@ -1,0 +1,20 @@
+﻿{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "@gerblers",
+    "size": {
+        "x": 32,
+        "y": 32
+	},
+	"states": [
+		{
+			"name": "konpeitoid-base"
+		},
+		{
+			"name": "konpeitoid-asleep-overlay"
+		},
+		{
+			"name": "konpeitoid-awake-overlay"
+		}
+	]
+}
